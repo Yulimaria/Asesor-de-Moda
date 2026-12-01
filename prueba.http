@@ -1,0 +1,9 @@
+POST https://corlen.io
+Authorization: Bearer {{$dotenv CORLEN_API_KEY}}
+Content-Type: application/json
+
+{
+  "customerPhotoBase64": "data:image/jpeg;base64,...",
+  "garmentImageUrl": "https://tu-catalogo.com",
+  "category": "upper_body"
+}

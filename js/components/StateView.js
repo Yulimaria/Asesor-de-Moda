@@ -1,0 +1,1 @@
+export function StateView({type='empty',title,message,action='',busy=false}){const symbol={loading:'◌',empty:'♧',error:'!',success:'✳'}[type]||'♧';return`<section class="state ${type==='error'?'error':''}" ${busy?'aria-busy="true"':''} aria-live="polite"><div aria-hidden="true" style="font-size:40px">${symbol}</div><h2>${title}</h2><p>${message}</p>${action}</section>`}
