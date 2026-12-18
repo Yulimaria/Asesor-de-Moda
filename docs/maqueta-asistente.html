@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EdnaModa · Maqueta del asistente</title>
+<style>
+:root{--ivory:#fbf8f4;--ink:#2b2530;--soft:#5e5563;--accent:#704276;--blush:#f4d6d6;--lav:#e3daf5;--sage:#d6e7d9;--butter:#faf0c8;--danger:#8f3030;--line:#ded7d4;--surface:#fffdfb;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Jost",system-ui,sans-serif;background:var(--ivory);color:var(--ink)}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;margin:.2em 0}
+a{color:var(--accent)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.logo{font-family:Georgia,serif;font-size:1.4rem;text-decoration:none;color:var(--ink)}.logo span{color:var(--accent)}
+.user{font-size:.85rem;color:var(--soft)}
+.ia-badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;background:var(--lav);color:var(--accent);padding:2px 8px;border-radius:99px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;font-size:.8rem;background:var(--surface);border-bottom:1px solid var(--line)}
+.flow a{padding:4px 10px;border:1px solid var(--line);border-radius:99px;text-decoration:none}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+.screen{display:none}
+.screen:target{display:block}
+body:not(:has(.screen:target)) #inicio{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.notice{background:var(--butter);border-left:4px solid #c9a227}
+.danger{background:#fbe9e7;border-left:4px solid var(--danger)}
+.btn{display:inline-block;padding:10px 16px;border-radius:99px;background:var(--accent);color:#fff;text-decoration:none;border:0;font:inherit;cursor:pointer;margin:4px 4px 4px 0}
+.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:var(--r)}
+.me{align-self:flex-end;background:var(--blush)}
+.bot{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}
+.source{margin-top:8px;font-size:.8rem;color:var(--soft);border-top:1px dashed var(--line);padding-top:6px}
+.tag{display:inline-block;font-size:.72rem;padding:1px 7px;border-radius:99px;background:var(--sage);margin-right:4px}
+.tag.warn{background:var(--butter)}
+.composer{display:flex;gap:8px;margin-top:14px}
+.composer input,.form input,.form select,.form textarea{flex:1;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.chips a{display:inline-block;font-size:.85rem;margin:4px 6px 0 0;padding:4px 10px;background:var(--lav);border-radius:99px;text-decoration:none}
+.form label{display:block;margin:10px 0 4px;font-size:.9rem}
+.small{font-size:.82rem;color:var(--soft)}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);padding:8px 16px;font-size:.78rem;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#inicio">Edna<span>Moda</span></a>
+  <span class="user">Perfil activo: <strong>Ana</strong> · <a href="#perfiles">cambiar</a></span>
+</header>
+<nav class="flow" aria-label="Recorrido de la maqueta">
+  <a href="#inicio">1 Aviso</a><a href="#consulta">2 Consulta</a><a href="#respuesta">3 Respuesta + fuente</a><a href="#sin-datos">4 Sin datos</a><a href="#error">5 Error</a><a href="#limite">6 Fuera de alcance</a><a href="#persona">7 Hablar con persona</a><a href="#perfiles">Perfiles</a>
+</nav>
+<main>
+
+<!-- 1. Aviso de IA y límites -->
+<section id="inicio" class="screen">
+  <h1>Tu asistente de estilo</h1>
+  <div class="card notice">
+    <p><span class="ia-badge">IA</span> <strong>Estás hablando con un asistente de inteligencia artificial</strong>, no con una persona.</p>
+    <ul>
+      <li>Sus sugerencias son orientativas y pueden equivocarse.</li>
+      <li>Solo usa las prendas de tu armario y tu perfil. Si no tiene un dato, te lo dirá.</li>
+      <li>No da consejos médicos, de salud ni de compras con precios.</li>
+      <li>No escribas contraseñas, documentos ni datos bancarios.</li>
+    </ul>
+    <p class="small">Tus prendas se guardan en este dispositivo, separadas por perfil.</p>
+  </div>
+  <a class="btn" href="#consulta">Entendido, empezar</a>
+  <a class="btn alt" href="#persona">Prefiero hablar con una persona</a>
+</section>
+
+<!-- 2. Consulta -->
+<section id="consulta" class="screen">
+  <h2>¿Qué ocasión resolvemos hoy? <span class="ia-badge">IA</span></h2>
+  <div class="chat">
+    <div class="msg bot">Hola, Ana. Puedo armarte un conjunto con lo que ya tienes. Dime la ocasión y el clima.</div>
+  </div>
+  <div class="chips">
+    <a href="#respuesta">Oficina, clima templado</a>
+    <a href="#sin-datos">Boda en la playa</a>
+    <a href="#limite">Tengo una alergia en la piel</a>
+    <a href="#error">Probar sin conexión</a>
+  </div>
+  <form class="composer" action="#respuesta">
+    <input aria-label="Escribe tu consulta" placeholder="Ej.: reunión de trabajo el lunes">
+    <button class="btn">Enviar</button>
+  </form>
+  <p class="small">Las respuestas son generadas por IA. <a href="#persona">Hablar con una asesora</a></p>
+</section>
+
+<!-- 3. Respuesta con fuente -->
+<section id="respuesta" class="screen">
+  <div class="chat">
+    <div class="msg me">Oficina, clima templado</div>
+    <div class="msg bot">
+      <span class="ia-badge">Generado con IA</span>
+      <p>Te sugiero: <strong>blazer azul marino</strong> + <strong>blusa crema</strong> + <strong>pantalón recto gris</strong>. El azul y el crema favorecen tu subtono frío y el conjunto es formal sin ser rígido.</p>
+      <div class="source">
+        <span class="tag">Fuente</span> Tu armario: 3 prendas (registradas el 12/11) ·
+        <span class="tag">Fuente</span> Tu perfil: subtono frío (autodeclarado) ·
+        <span class="tag warn">Orientativo</span> El clima lo indicaste tú; no se consultó el pronóstico.
+      </div>
+    </div>
+  </div>
+  <p><a class="btn" href="#consulta">Otra consulta</a><a class="btn alt" href="#consulta">👎 No me sirvió</a><a class="btn alt" href="#persona">Hablar con una persona</a></p>
+</section>
+
+<!-- 4. Sin datos: no inventa -->
+<section id="sin-datos" class="screen">
+  <div class="chat">
+    <div class="msg me">Boda en la playa</div>
+    <div class="msg bot">
+      <span class="ia-badge">Generado con IA</span>
+      <p><strong>No encontré en tu armario prendas adecuadas para una boda en la playa</strong> (no hay vestidos ni prendas de lino registradas). Prefiero no inventar un conjunto.</p>
+      <p>Puedes: agregar prendas al armario, cambiar la ocasión o pedir ayuda a una asesora.</p>
+      <div class="source"><span class="tag warn">Sin fuente suficiente</span> Revisé 24 prendas de tu armario.</div>
+    </div>
+  </div>
+  <p><a class="btn" href="#consulta">Cambiar la ocasión</a><a class="btn alt" href="#persona">Hablar con una persona</a></p>
+</section>
+
+<!-- 5. Error técnico -->
+<section id="error" class="screen">
+  <div class="card danger" role="alert">
+    <h2>No pudimos obtener una respuesta</h2>
+    <p>El servicio de IA no respondió (sin conexión o límite de uso alcanzado). No se perdió tu consulta.</p>
+    <p class="small">Código: MODELO_NO_DISPONIBLE · 14:32</p>
+    <a class="btn" href="#respuesta">Reintentar</a>
+    <a class="btn alt" href="#consulta">Usar sugerencias básicas sin IA</a>
+    <a class="btn alt" href="#persona">Hablar con una persona</a>
+  </div>
+</section>
+
+<!-- 6. Límite: fuera de alcance -->
+<section id="limite" class="screen">
+  <div class="chat">
+    <div class="msg me">Tengo una alergia en la piel, ¿qué tela me recomiendas?</div>
+    <div class="msg bot">
+      <span class="ia-badge">Límite del asistente</span>
+      <p>Los temas de salud están fuera de lo que puedo responder con seguridad. Consulta a un profesional de la salud. Después, con gusto te ayudo a combinar las prendas que te indiquen.</p>
+    </div>
+  </div>
+  <p><a class="btn" href="#consulta">Volver a estilo</a><a class="btn alt" href="#persona">Hablar con una persona</a></p>
+</section>
+
+<!-- 7. Salida a una persona -->
+<section id="persona" class="screen">
+  <h2>Hablar con una asesora de imagen</h2>
+  <p>Una persona del equipo EdnaModa revisará tu caso. Te responderemos en horario hábil (lun a vie, 8:00 a 18:00).</p>
+  <form class="card form" action="#enviado">
+    <label for="n">Nombre</label><input id="n" value="Ana">
+    <label for="c">Correo o WhatsApp</label><input id="c" placeholder="tu contacto">
+    <label for="m">Motivo</label>
+    <select id="m"><option>La sugerencia no me sirvió</option><option>Error del asistente</option><option>Asesoría personalizada</option><option>Otro</option></select>
+    <label for="d">Cuéntanos más</label><textarea id="d" rows="3"></textarea>
+    <label class="small"><input type="checkbox" style="width:auto"> Acepto compartir esta conversación con la asesora.</label>
+    <button class="btn">Enviar a una persona</button>
+  </form>
+</section>
+
+<section id="enviado" class="screen">
+  <div class="card"><h2>Solicitud enviada ✓</h2><p>Una asesora te contactará pronto. Mientras tanto puedes seguir usando el asistente.</p><a class="btn" href="#consulta">Volver al asistente</a></div>
+</section>
+
+<!-- Varios usuarios -->
+<section id="perfiles" class="screen">
+  <h2>¿Quién usa EdnaModa?</h2>
+  <p class="small">Cada perfil tiene su propio armario e historial. Un perfil no ve los datos de otro.</p>
+  <div class="card"><a class="btn" href="#consulta">Ana</a><a class="btn" href="#consulta">Laura</a><a class="btn alt" href="#inicio">+ Nuevo perfil</a></div>
+</section>
+
+</main>
+<footer><span class="ia-badge">IA</span> Asistente con inteligencia artificial · puede equivocarse · <a href="#persona">hablar con una persona</a></footer>
+</body>
+</html>
